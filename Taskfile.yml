@@ -1,0 +1,44 @@
+# Local build tasks for the Mriya firmware. `task --list` shows them all.
+# Each task runs ./build.sh with the matching arguments.
+version: '3'
+
+tasks:
+  default:
+    desc: Build both halves
+    cmds:
+      - task --list
+
+  build:
+    desc: Build both halves into ./firmware
+    cmds:
+      - ./build.sh
+
+  left:
+    desc: Build only the left (central) half
+    cmds:
+      - ./build.sh left
+
+  right:
+    desc: Build only the right half
+    cmds:
+      - ./build.sh right
+
+  settings-reset:
+    desc: Build the settings_reset firmware
+    cmds:
+      - ./build.sh settings_reset
+
+  fast:
+    desc: Build both halves incrementally, without a clean build
+    cmds:
+      - ./build.sh --fast
+
+  update:
+    desc: Fetch the latest Docker image and ZMK sources, then build both halves
+    cmds:
+      - ./build.sh --update
+
+  offline:
+    desc: Build both halves without touching the network
+    cmds:
+      - ./build.sh --offline
